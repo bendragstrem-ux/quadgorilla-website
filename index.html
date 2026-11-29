@@ -1,237 +1,740 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuadGorilla - Transform Your Fitness & Life</title>
-    <style>
-        /* (Styles are unchanged from your original file; omitted for brevity) */
-        /* ... [Paste your original CSS here, or keep as is] ... */
-        * {margin:0; padding:0; box-sizing:border-box;}
-        body {font-family:'Arial',sans-serif; background:#0a0a0a; color:#fff; overflow-x:hidden;}
-        /* ... rest of your CSS ... */
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="QuadGorilla Fitness — professional training programs, nutrition, and coaching from Paramedic Ben Dragstrem. Building stronger, healthier Americans.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<title>QuadGorilla Fitness | Building Stronger, Healthier Americans</title>
+<style>
+:root{
+  --bg:#0a0a0a;--bg-elev:#0d0d0d;--surface:#111;--border:#1e1e1e;
+  --orange:#ff6b35;--orange-hot:#e55a24;--text:#fff;--muted:#777;--dim:#555;
+  --font-display:'Oswald',sans-serif;--font-body:'Barlow',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,.sec-title,.subpage-title,.nav-logo-text,.footer-logo-text,.contact-strip h2{font-family:var(--font-display);text-transform:uppercase}
+
+.nav{position:fixed;top:0;width:100%;background:rgba(8,8,8,0.97);border-bottom:1px solid #1e1e1e;padding:.7rem 2rem;z-index:1000}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:.7rem;cursor:pointer;text-decoration:none}
+.nav-logo img{height:44px;width:44px;object-fit:contain;border-radius:6px}
+.nav-logo-text{font-size:1.3rem;font-weight:900;color:#ff6b35;letter-spacing:1px}
+.nav-logo-text span{color:#fff}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{color:#aaa;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:#ff6b35}
+.nav-cta{padding:.5rem 1.3rem;background:#ff6b35;color:#fff;border:none;border-radius:5px;font-size:.83rem;font-weight:700;cursor:pointer;transition:background .2s;text-decoration:none}
+.nav-cta:hover{background:#e55a24}
+
+.hero{min-height:100vh;background:#0a0a0a;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:6rem 2rem 4rem;border-bottom:1px solid #1a1a1a;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+.hero-orb-1{width:800px;height:800px;top:-300px;left:-300px;background:rgba(255,107,53,.04)}
+.hero-orb-2{width:600px;height:600px;bottom:-200px;right:-200px;background:rgba(255,107,53,.04)}
+.hero-content{position:relative;z-index:2;max-width:860px}
+.hero-logo{width:140px;height:140px;object-fit:contain;margin-bottom:1.1rem;filter:drop-shadow(0 0 28px rgba(255,107,53,.18));border-radius:12px}
+.badge{display:inline-block;background:rgba(255,107,53,.12);color:#ff6b35;border:1px solid rgba(255,107,53,.3);border-radius:50px;padding:.35rem 1.2rem;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{font-size:3.6rem;font-weight:700;line-height:1.08;margin-bottom:1rem;letter-spacing:.5px}
+.hero h1 .accent{color:#ff6b35}
+.hero-sub{font-size:1.05rem;color:#888;margin-bottom:2.2rem;line-height:1.75;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-bottom:2.3rem;flex-wrap:wrap}
+.hstat .n{font-size:2rem;font-weight:900;color:#ff6b35}
+.hstat .l{font-size:.68rem;color:#555;text-transform:uppercase;letter-spacing:1px;margin-top:.15rem}
+.btn-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.8rem 1.9rem;border-radius:6px;font-size:.93rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;border:none;letter-spacing:.3px;display:inline-block}
+.btn-primary{background:#ff6b35;color:#fff}
+.btn-primary:hover{background:#e55a24;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#ff6b35;border:2px solid #ff6b35}
+.btn-outline:hover{background:rgba(255,107,53,.1);transform:translateY(-1px)}
+
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.sec-label{font-size:.7rem;font-weight:700;color:#ff6b35;letter-spacing:2px;text-transform:uppercase;margin-bottom:.6rem}
+.sec-title{font-size:2.3rem;font-weight:900;margin-bottom:.9rem;letter-spacing:-.5px}
+.sec-sub{color:#777;font-size:.93rem;line-height:1.7;max-width:560px}
+.dark-bg{background:#0d0d0d;border-top:1px solid #141414;border-bottom:1px solid #141414}
+
+/* PROGRAMS */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.4rem;margin-top:2.8rem}
+.prog-card{background:#111;border:1px solid #1e1e1e;border-radius:12px;padding:1.7rem;transition:all .22s;cursor:pointer;position:relative;user-select:none}
+.prog-card:hover{border-color:#ff6b35;transform:translateY(-3px);background:#131313}
+.prog-card.featured{border-color:rgba(255,107,53,.35)}
+.prog-icon{width:44px;height:44px;background:rgba(255,107,53,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+.prog-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.45rem}
+.prog-card p{color:#666;font-size:.86rem;line-height:1.6;margin-bottom:1rem}
+.prog-tag{display:inline-block;background:rgba(255,107,53,.1);color:#ff6b35;border-radius:4px;padding:.18rem .65rem;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+.prog-tag.new-tag{background:rgba(29,158,117,.12);color:#1D9E75}
+.new-badge{position:absolute;top:.9rem;right:.9rem;background:#ff6b35;color:#fff;font-size:.62rem;font-weight:700;padding:.18rem .5rem;border-radius:4px;letter-spacing:.5px}
+.prog-arrow{float:right;color:#ff6b35;font-size:1rem;transition:transform .2s}
+.prog-card:hover .prog-arrow{transform:translateX(3px)}
+
+/* SUB-PAGE OVERLAY */
+.subpage-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;overflow-y:auto;padding:2rem 1rem}
+.subpage-overlay.open{display:flex;justify-content:center;align-items:flex-start}
+.subpage-panel{background:#0f0f0f;border:1px solid #222;border-radius:16px;max-width:900px;width:100%;padding:2.5rem;position:relative;margin:auto}
+.subpage-close{position:absolute;top:1.2rem;right:1.4rem;background:#1a1a1a;border:1px solid #333;color:#aaa;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.subpage-close:hover{background:#ff6b35;color:#fff;border-color:#ff6b35}
+.subpage-tag{display:inline-block;background:rgba(255,107,53,.12);color:#ff6b35;border:1px solid rgba(255,107,53,.25);border-radius:4px;padding:.2rem .7rem;font-size:.7rem;font-weight:700;letter-spacing:1px;margin-bottom:1rem}
+.subpage-title{font-size:1.8rem;font-weight:900;margin-bottom:.5rem}
+.subpage-desc{color:#777;font-size:.9rem;line-height:1.7;margin-bottom:1.8rem;max-width:640px}
+.sp-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1.5rem}
+.sp-table th{background:#ff6b35;color:#fff;padding:.6rem .9rem;text-align:left;font-weight:700;font-size:.75rem}
+.sp-table td{padding:.6rem .9rem;border-bottom:1px solid #1a1a1a;color:#bbb}
+.sp-table tr:hover td{background:#141414;color:#fff}
+.sp-table td:first-child{color:#fff;font-weight:600}
+.sp-section{font-size:.72rem;font-weight:700;color:#ff6b35;letter-spacing:2px;text-transform:uppercase;margin:1.8rem 0 .7rem;padding-top:1.5rem;border-top:1px solid #1a1a1a}
+.sp-bullet{color:#bbb;font-size:.86rem;padding:.3rem 0 .3rem 1.2rem;position:relative;line-height:1.5}
+.sp-bullet::before{content:"";position:absolute;left:0;top:.65rem;width:5px;height:5px;background:#ff6b35;border-radius:50%}
+.dl-btn-main{display:inline-flex;align-items:center;gap:.5rem;background:#ff6b35;color:#fff;border:none;border-radius:7px;padding:.75rem 1.6rem;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s;margin-top:1rem}
+.dl-btn-main:hover{background:#e55a24}
+
+/* WORKOUT TABS */
+.workout-tabs{display:flex;gap:.5rem;margin-bottom:1.8rem;flex-wrap:wrap;margin-top:2.5rem}
+.wtab{padding:.45rem 1.1rem;background:#111;border:1px solid #1e1e1e;border-radius:5px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;color:#777}
+.wtab.active{background:#ff6b35;border-color:#ff6b35;color:#fff}
+.workout-content{display:none}
+.workout-content.active{display:block}
+.wtable{width:100%;border-collapse:collapse;font-size:.83rem}
+.wtable th{background:#ff6b35;color:#fff;padding:.65rem .9rem;text-align:left;font-weight:700;font-size:.75rem}
+.wtable td{padding:.62rem .9rem;border-bottom:1px solid #1a1a1a;color:#bbb}
+.wtable tr:hover td{background:#111;color:#fff}
+.wtable td:first-child{color:#fff;font-weight:600}
+
+/* DOWNLOADS */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem;margin-top:2.3rem}
+.dl-card{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:1.3rem;display:flex;gap:.9rem;align-items:flex-start;transition:border-color .2s;cursor:pointer}
+.dl-card:hover{border-color:#333}
+.dl-icon{width:38px;height:38px;background:rgba(255,107,53,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.dl-info h4{font-size:.92rem;font-weight:700;margin-bottom:.28rem}
+.dl-info p{font-size:.78rem;color:#555;line-height:1.5;margin-bottom:.65rem}
+.dl-link{font-size:.76rem;font-weight:700;color:#ff6b35}
+
+/* SIGN UP */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.full{grid-column:span 2}
+.form-group label{font-size:.75rem;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{background:#111;border:1px solid #1e1e1e;border-radius:6px;padding:.65rem .9rem;color:#fff;font-size:.88rem;font-family:var(--font-body);outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#ff6b35}
+.form-group select option{background:#111}
+.form-group textarea{resize:vertical;min-height:75px}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-top:.9rem}
+.goal-opt{background:#111;border:2px solid #1e1e1e;border-radius:8px;padding:.9rem;text-align:center;cursor:pointer;transition:all .2s}
+.goal-opt:hover{border-color:#ff6b35}
+.goal-opt.selected{border-color:#ff6b35;background:rgba(255,107,53,.05)}
+.goal-opt .gi{font-size:18px;margin-bottom:.35rem}
+.goal-opt .gn{font-size:.8rem;font-weight:700}
+.goal-opt .gd{font-size:.68rem;color:#555;margin-top:.15rem}
+.submit-btn{width:100%;margin-top:1.4rem;padding:.95rem;background:#ff6b35;color:#fff;border:none;border-radius:7px;font-size:.97rem;font-weight:700;cursor:pointer;transition:background .2s;letter-spacing:.3px}
+.submit-btn:hover{background:#e55a24}
+.form-success{display:none;background:rgba(29,158,117,.08);border:1px solid rgba(29,158,117,.25);border-radius:8px;padding:1.5rem;text-align:center;color:#1D9E75;margin-top:1.5rem}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed #1e1e1e;border-radius:12px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;margin-top:2rem}
+.upload-zone:hover,.upload-zone.drag{border-color:#ff6b35;background:rgba(255,107,53,.03)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-zone h3{font-size:.97rem;font-weight:700;margin-bottom:.35rem;margin-top:.5rem}
+.upload-zone p{color:#555;font-size:.8rem}
+.file-badges{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-top:.7rem}
+.fbadge{background:#1a1a1a;border:1px solid #252525;border-radius:4px;padding:.18rem .55rem;font-size:.7rem;color:#555}
+.upload-ok{background:rgba(29,158,117,.08);border:1px solid rgba(29,158,117,.25);border-radius:7px;padding:.85rem 1.1rem;color:#1D9E75;font-size:.85rem;margin-top:1rem;display:none}
+
+/* ABOUT */
+.about-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:#777;line-height:1.85;margin-bottom:.9rem;font-size:.93rem}
+.about-text p strong{color:#ddd}
+.credential-list{margin-top:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.cred{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;background:#111;border:1px solid #1a1a1a;border-radius:8px}
+.cred-icon{width:34px;height:34px;background:rgba(255,107,53,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cred-text{font-size:.83rem;font-weight:600;color:#ccc}
+.cred-sub{font-size:.73rem;color:#555;margin-top:.1rem}
+.split-card{background:#111;border:1px solid #1e1e1e;border-radius:13px;padding:1.7rem}
+.split-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem .85rem;border-radius:7px;margin-bottom:.55rem;background:#141414}
+.split-row.hl{background:#ff6b35}
+.split-row.hl .sr-day,.split-row.hl .sr-focus{color:#fff}
+.sr-day{font-size:.83rem;font-weight:700}
+.sr-focus{font-size:.78rem;color:#555}
+.phase-box{background:#0d0d0d;padding:.9rem 1rem;margin-top:1.1rem;border-left:3px solid #ff6b35;border-radius:0}
+.phase-box .pl{font-size:.68rem;color:#ff6b35;font-weight:700;letter-spacing:1px;margin-bottom:.25rem}
+.phase-box .pt{font-size:.81rem;color:#666;line-height:1.5}
+
+/* QG LINK SECTION */
+.qg-link-section{background:#111;border:1px solid #1e1e1e;border-radius:14px;padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-top:3rem}
+.qg-link-left{display:flex;align-items:center;gap:1.2rem}
+.qg-link-logo{width:56px;height:56px;object-fit:contain;border-radius:8px}
+.qg-link-text h3{font-size:1.1rem;font-weight:900;margin-bottom:.2rem}
+.qg-link-text p{color:#666;font-size:.83rem}
+
+/* CONTACT */
+.contact-strip{background:#ff6b35;padding:3.5rem 2rem;text-align:center}
+.contact-strip h2{font-size:1.9rem;font-weight:900;margin-bottom:.45rem}
+.contact-strip p{opacity:.85;margin-bottom:1.4rem;font-size:.9rem}
+.contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cbtn{padding:.75rem 1.7rem;border-radius:6px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer;border:none;display:inline-block;transition:all .2s}
+.cbtn-white{background:#fff;color:#ff6b35}
+.cbtn-white:hover{background:#f0f0f0}
+.cbtn-border{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.cbtn-border:hover{background:rgba(255,255,255,.1)}
+
+.footer{background:#050505;padding:2.2rem 2rem;border-top:1px solid #0e0e0e}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo-wrap{display:flex;align-items:center;gap:.6rem}
+.footer-logo-img{width:30px;height:30px;object-fit:contain;border-radius:4px;opacity:.85}
+.footer-logo-text{font-size:1rem;font-weight:900;color:#ff6b35}
+.footer-copy,.footer-contact{color:#3a3a3a;font-size:.75rem}
+.footer-contact a{color:#555;text-decoration:none}
+.footer-contact a:hover{color:#ff6b35}
+
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.fade-in.vis{opacity:1;transform:translateY(0)}
+
+.nav-toggle{display:none;background:transparent;border:1px solid #333;color:#fff;width:40px;height:40px;border-radius:6px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.nav-toggle span{display:block;width:18px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(8,8,8,0.98);border-bottom:1px solid #1e1e1e;padding:1rem 1.5rem 1.5rem;z-index:999;flex-direction:column;gap:.25rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#ccc;text-decoration:none;font-weight:600;padding:.85rem .5rem;border-bottom:1px solid #161616;font-size:.95rem}
+.mobile-menu a:hover{color:#ff6b35}
+.hero-logo{animation:logoIn .7s ease both}
+@keyframes logoIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.hero h1,.hero-sub,.hero-stats,.btn-row{animation:slideUp .65s ease both}
+.hero-sub{animation-delay:.08s}
+.hero-stats{animation-delay:.14s}
+.btn-row{animation-delay:.2s}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero-logo,.hero h1,.hero-sub,.hero-stats,.btn-row{animation:none}
+}
+@media(max-width:768px){
+  .hero h1{font-size:2.4rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  .about-inner{grid-template-columns:1fr;gap:2rem}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:span 1}
+  .sec-title{font-size:1.85rem}
+  .hero-stats{gap:1.5rem}
+  .qg-link-section{flex-direction:column}
+  .hero-logo{width:120px;height:120px}
+}
+</style>
 </head>
 <body>
-    <nav class="nav" id="navbar">
-        <div class="nav-content">
-            <div class="logo">🦍 QuadGorilla</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#training">Training</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <a href="https://github.com/bendragstrem-ux/quadgorilla-website" class="btn btn-secondary" target="_blank" style="margin-left:1rem;">View on GitHub</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+      <img src="assets/logo-nav.webp" alt="QuadGorilla Logo" width="44" height="44">
+      <span class="nav-logo-text">QUAD<span>GORILLA</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#workouts">Workouts</a></li>
+      <li><a href="#nutrition">Nutrition</a></li>
+      <li><a href="#signup">Sign Up</a></li>
+      <li><a href="#about">About Ben</a></li>
+    </ul>
+    <a class="nav-cta" href="#signup" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'});return false">Get Started</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#programs">Programs</a>
+  <a href="#workouts">Workouts</a>
+  <a href="#nutrition">Nutrition</a>
+  <a href="#signup">Sign Up</a>
+  <a href="#about">About Ben</a>
+  <a href="#signup" style="color:#ff6b35;border:none;margin-top:.5rem">Get Started →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <img src="assets/logo-hero.webp" alt="QuadGorilla" class="hero-logo" width="170" height="170">
+    <div class="badge">QuadGorilla Fitness &bull; Est. 2025</div>
+    <h1>Building <span class="accent">Stronger,</span><br>Healthier Americans</h1>
+    <p class="hero-sub">Professional programming built on 15+ years of training experience and a Paramedic's understanding of the human body — One Rep at a Time.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">15+</div><div class="l">Years Training</div></div>
+      <div class="hstat"><div class="n">6</div><div class="l">Programs</div></div>
+      <div class="hstat"><div class="n">EMT-P</div><div class="l">Certified</div></div>
+      <div class="hstat"><div class="n">100%</div><div class="l">Natural</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">View Programs</button>
+      <button class="btn btn-outline" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Sign Up Free</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+<div class="section fade-in">
+  <div class="sec-label">Training Programs</div>
+  <div class="sec-title">Built for Every Mission</div>
+  <p class="sec-sub">Click any program to view the full plan, training tables, and download your document.</p>
+  <div class="prog-grid">
+    <div class="prog-card featured" onclick="openSub('fire')">
+      <div class="new-badge">NEW</div>
+      <div class="prog-icon">&#128293;</div>
+      <h3>Fire Academy Prep <span class="prog-arrow">&#8594;</span></h3>
+      <p>4-week functional strength and conditioning program built specifically for fire academy entry requirements.</p>
+      <span class="prog-tag new-tag">Fire / First Responder</span>
+    </div>
+    <div class="prog-card" onclick="openSub('workout')">
+      <div class="prog-icon">&#128170;</div>
+      <h3>Sample Workout Program <span class="prog-arrow">&#8594;</span></h3>
+      <p>4-day powerbuilding split — lower body, chest &amp; back, arms &amp; shoulders, full body power day.</p>
+      <span class="prog-tag">Strength + Hypertrophy</span>
+    </div>
+    <div class="prog-card" onclick="openSub('cardio')">
+      <div class="prog-icon">&#127939;</div>
+      <h3>Cardio Program <span class="prog-arrow">&#8594;</span></h3>
+      <p>LISS, HIIT, and conditioning circuits in a 4-week progressive cardio plan. Runs alongside any lifting split.</p>
+      <span class="prog-tag">Cardio / Conditioning</span>
+    </div>
+    <div class="prog-card" onclick="openSub('diet')">
+      <div class="prog-icon">&#129367;</div>
+      <h3>Nutrition Plan <span class="prog-arrow">&#8594;</span></h3>
+      <p>Whole-food daily meal plans with meat-based and vegetarian options, macro guidance, and weekly prep strategy.</p>
+      <span class="prog-tag">Nutrition</span>
+    </div>
+    <div class="prog-card" onclick="openSub('recovery')">
+      <div class="prog-icon">&#129496;</div>
+      <h3>Recovery &amp; Stretching <span class="prog-arrow">&#8594;</span></h3>
+      <p>Dynamic warm-up, post-workout static stretching, foam rolling guide, and active recovery day protocol.</p>
+      <span class="prog-tag">Recovery</span>
+    </div>
+    <div class="prog-card" onclick="openSub('tracker')">
+      <div class="prog-icon">&#128202;</div>
+      <h3>Goal Tracker &amp; Sign-Up <span class="prog-arrow">&#8594;</span></h3>
+      <p>Weekly goal tracker with Monday goal-setting and Friday check-in. Built for accountability and coach feedback.</p>
+      <span class="prog-tag">Accountability</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SUB-PAGE OVERLAYS -->
+<div class="subpage-overlay" id="sub-fire" onclick="closeSub(event,'sub-fire')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-fire').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Fire / First Responder</span>
+  <div class="subpage-title">4-Week Fire Academy Prep</div>
+  <p class="subpage-desc">A complete 4-week training block designed to prepare you for the physical and mental demands of fire academy. Builds functional strength, grip endurance, cardiovascular capacity, and academy-specific conditioning.</p>
+  <div class="sp-section">Week 1 &mdash; Day 1: Lower Body Strength</div>
+  <table class="sp-table"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>RDL</td><td>4</td><td>10</td><td>90s</td><td>Hinge at hips</td></tr>
+    <tr><td>Bulgarian Split Squat</td><td>3</td><td>8 ea</td><td>90s</td><td>Rear foot elevated</td></tr>
+    <tr><td>Leg Press</td><td>4</td><td>12</td><td>90s</td><td></td></tr>
+    <tr><td>Farmer's Carry</td><td>4</td><td>30m ea</td><td>60s</td><td>Heavy DBs, stay upright</td></tr>
+    <tr><td>Box Step-Up</td><td>4</td><td>10 ea</td><td>60s</td><td>Simulate loaded stair climb</td></tr>
+    <tr><td>Calf Raises</td><td>4</td><td>20</td><td>45s</td><td></td></tr>
+  </tbody></table>
+  <div class="sp-section">Week 3 &mdash; Academy Simulation Circuit (5 Rounds)</div>
+  <div class="sp-bullet">100m Sprint</div>
+  <div class="sp-bullet">10 Push-Ups</div>
+  <div class="sp-bullet">10 Pull-Ups (or 15 assisted)</div>
+  <div class="sp-bullet">30m Farmer's Carry (heavy)</div>
+  <div class="sp-bullet">10 Box Jumps</div>
+  <div class="sp-bullet">8 Tire Flips or 10 DB Thrusters</div>
+  <div class="sp-bullet">6 Burpees &mdash; Rest 90 sec between rounds</div>
+  <div class="sp-section">Readiness Benchmarks (End of Week 4)</div>
+  <table class="sp-table"><thead><tr><th>Test</th><th>Minimum</th><th>Target</th></tr></thead><tbody>
+    <tr><td>1.5-Mile Run</td><td>Under 14:00</td><td>Under 12:00</td></tr>
+    <tr><td>Push-Ups (2 min)</td><td>40+</td><td>60+</td></tr>
+    <tr><td>Pull-Ups</td><td>5</td><td>10+</td></tr>
+    <tr><td>Dead Hang</td><td>45 sec</td><td>90+ sec</td></tr>
+    <tr><td>Farmer's Carry</td><td>100m continuous</td><td>200m continuous</td></tr>
+  </tbody></table>
+  <button class="dl-btn-main" onclick="alert('Contact bendragstrem@gmail.com to receive your full Fire Academy Prep document!')">&#8595; Download Full Program Doc</button>
+</div>
+</div>
+
+<div class="subpage-overlay" id="sub-workout" onclick="closeSub(event,'sub-workout')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-workout').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Strength + Hypertrophy</span>
+  <div class="subpage-title">Sample Workout Program</div>
+  <p class="subpage-desc">A 4-day powerbuilding split built on progressive overload, compound movements, and intelligent accessory work. Perfect for intermediate lifters looking to build strength and size simultaneously.</p>
+  <div class="sp-section">Day 1 &mdash; Monday: Lower Body</div>
+  <table class="sp-table"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead><tbody>
+    <tr><td>RDL</td><td>4</td><td>8&ndash;10</td><td>90s</td></tr>
+    <tr><td>Leg Press</td><td>4</td><td>10&ndash;12</td><td>90s</td></tr>
+    <tr><td>Leg Extensions</td><td>3&ndash;4</td><td>12</td><td>60s</td></tr>
+    <tr><td>Leg Curls</td><td>3&ndash;4</td><td>12</td><td>60s</td></tr>
+    <tr><td>Bulgarian Split Squat</td><td>3</td><td>8&ndash;10 ea</td><td>90s</td></tr>
+    <tr><td>Calf Raises</td><td>4</td><td>15&ndash;20</td><td>45s</td></tr>
+  </tbody></table>
+  <div class="sp-section">Day 3 &mdash; Thursday: Arms &amp; Shoulders (Priority Day)</div>
+  <table class="sp-table"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead><tbody>
+    <tr><td>Military Press</td><td>4</td><td>8&ndash;12</td><td>90s</td></tr>
+    <tr><td>DB Lateral Raises</td><td>4</td><td>10&ndash;12</td><td>60s</td></tr>
+    <tr><td>Dumbbell Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td></tr>
+    <tr><td>Preacher Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td></tr>
+    <tr><td>Hammer Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td></tr>
+    <tr><td>Skull Crushers</td><td>3&ndash;4</td><td>8&ndash;12</td><td>90s</td></tr>
+    <tr><td>Tricep Cable Pulldowns</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td></tr>
+  </tbody></table>
+  <button class="dl-btn-main" onclick="alert('Contact bendragstrem@gmail.com to receive your full Workout Program document!')">&#8595; Download Full Program Doc</button>
+</div>
+</div>
+
+<div class="subpage-overlay" id="sub-cardio" onclick="closeSub(event,'sub-cardio')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-cardio').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Cardio / Conditioning</span>
+  <div class="subpage-title">Sample Cardio Program</div>
+  <p class="subpage-desc">Combines LISS, HIIT, and conditioning circuits to maximize fat burn, improve cardiovascular health, and support recovery. Can run alongside any QG lifting program.</p>
+  <div class="sp-section">Week 1&ndash;2: Build the Base</div>
+  <table class="sp-table"><thead><tr><th>Day</th><th>Activity</th><th>Duration</th><th>Intensity</th></tr></thead><tbody>
+    <tr><td>Day 1</td><td>Incline Treadmill Walk</td><td>30 min</td><td>Low &mdash; 3.5 mph / 8% incline</td></tr>
+    <tr><td>Day 2</td><td>Steady-State Bike or Row</td><td>25 min</td><td>Moderate conversational pace</td></tr>
+    <tr><td>Day 3</td><td>REST or Light Walk</td><td>20 min</td><td>Easy recovery</td></tr>
+    <tr><td>Day 4</td><td>Interval Run</td><td>20 min</td><td>30s hard / 90s walk &times; 6 rounds</td></tr>
+    <tr><td>Day 5</td><td>Cross Trainer / Elliptical</td><td>30 min</td><td>Moderate &mdash; low impact</td></tr>
+  </tbody></table>
+  <div class="sp-section">Week 3&ndash;4 Conditioning Circuit (4 Rounds)</div>
+  <div class="sp-bullet">100m Run or Row</div>
+  <div class="sp-bullet">20 Air Squats</div>
+  <div class="sp-bullet">10&ndash;15 Farmers Carry (20&ndash;30m with heavy DBs)</div>
+  <div class="sp-bullet">10 Box Jumps or Tire Flips</div>
+  <div class="sp-bullet">10 Assisted or Banded Pull-Ups</div>
+  <div class="sp-bullet">6 Burpees &mdash; Rest 90 sec between rounds</div>
+  <button class="dl-btn-main" onclick="alert('Contact bendragstrem@gmail.com to receive your full Cardio Program document!')">&#8595; Download Full Program Doc</button>
+</div>
+</div>
+
+<div class="subpage-overlay" id="sub-diet" onclick="closeSub(event,'sub-diet')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-diet').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Nutrition</span>
+  <div class="subpage-title">Sample Nutrition Plan</div>
+  <p class="subpage-desc">Whole-food meal plans designed to fuel training, support recovery, and build a lean, strong physique. Adjust portions based on your goal. All meals prioritize unprocessed foods.</p>
+  <div class="sp-section">Daily Meal Plan</div>
+  <table class="sp-table"><thead><tr><th>Meal</th><th>Option A (Meat)</th><th>Option B (Veg)</th><th>Macros Est.</th></tr></thead><tbody>
+    <tr><td>Breakfast</td><td>4 eggs + turkey sausage + toast</td><td>Greek yogurt + berries + oats</td><td>~500 cal / 35g P</td></tr>
+    <tr><td>Lunch</td><td>Grilled chicken + brown rice + broccoli</td><td>Chickpea salad + quinoa</td><td>~600 cal / 45g P</td></tr>
+    <tr><td>Dinner</td><td>Salmon + sweet potato + asparagus</td><td>Tofu stir-fry + brown rice</td><td>~650 cal / 40g P</td></tr>
+    <tr><td>Snacks</td><td>Protein shake + almonds</td><td>Hummus + veggies + crackers</td><td>~250 cal / 20g P</td></tr>
+  </tbody></table>
+  <div class="sp-section">Nutrition Guidelines</div>
+  <div class="sp-bullet">Protein: 0.8&ndash;1g per pound of bodyweight. Lean meats, eggs, dairy, legumes.</div>
+  <div class="sp-bullet">Carbs: Complex sources timed around workouts &mdash; oats, brown rice, sweet potato.</div>
+  <div class="sp-bullet">Fats: Olive oil, avocado, nuts, fatty fish daily.</div>
+  <div class="sp-bullet">Hydration: 1 oz per lb of bodyweight. Add electrolytes on hard training days.</div>
+  <div class="sp-bullet">Meal prep Sunday: Grill proteins and grains in bulk. Crock-pot dinners all week.</div>
+  <button class="dl-btn-main" onclick="alert('Contact bendragstrem@gmail.com to receive your full Nutrition Plan document!')">&#8595; Download Full Nutrition Doc</button>
+</div>
+</div>
+
+<div class="subpage-overlay" id="sub-recovery" onclick="closeSub(event,'sub-recovery')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-recovery').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Recovery</span>
+  <div class="subpage-title">Recovery &amp; Stretching Protocol</div>
+  <p class="subpage-desc">Recovery is where the gains are made. Training breaks muscle down &mdash; recovery builds it back stronger. This protocol combines static stretching, mobility work, and active recovery techniques.</p>
+  <div class="sp-section">Pre-Workout: Dynamic Warm-Up (5&ndash;10 min)</div>
+  <table class="sp-table"><thead><tr><th>Movement</th><th>Duration</th><th>Target</th></tr></thead><tbody>
+    <tr><td>Leg Swings</td><td>10 ea direction</td><td>Hip flexors, glutes</td></tr>
+    <tr><td>Arm Circles</td><td>10 ea direction</td><td>Shoulder girdle</td></tr>
+    <tr><td>Inchworm</td><td>5 reps</td><td>Hamstrings, shoulders</td></tr>
+    <tr><td>World's Greatest Stretch</td><td>5 ea side</td><td>Full body</td></tr>
+    <tr><td>High Knees / Butt Kicks</td><td>20 sec ea</td><td>Quads, hamstrings</td></tr>
+  </tbody></table>
+  <div class="sp-section">Post-Workout: Static Stretching (10&ndash;15 min)</div>
+  <table class="sp-table"><thead><tr><th>Stretch</th><th>Duration</th><th>Target</th></tr></thead><tbody>
+    <tr><td>Standing Quad Stretch</td><td>30&ndash;45 sec ea</td><td>Quadriceps</td></tr>
+    <tr><td>Pigeon Pose</td><td>45 sec ea side</td><td>Glutes, hip flexors</td></tr>
+    <tr><td>Doorway Chest Stretch</td><td>30 sec &times; 2</td><td>Pec major/minor</td></tr>
+    <tr><td>Supine Spinal Twist</td><td>45 sec ea side</td><td>Lower back, IT band</td></tr>
+    <tr><td>Child's Pose</td><td>60 sec</td><td>Lats, lower back, hips</td></tr>
+  </tbody></table>
+  <div class="sp-section">Recovery Tips</div>
+  <div class="sp-bullet">Hydration: 1 oz of water per lb of bodyweight daily &mdash; more on training days.</div>
+  <div class="sp-bullet">Protein timing: 30&ndash;40g within 90 minutes post-training.</div>
+  <div class="sp-bullet">Sleep is the #1 recovery tool. No supplement replaces quality rest &mdash; aim 7&ndash;9 hrs.</div>
+  <div class="sp-bullet">Epsom salt baths (2 cups / 15&ndash;20 min) reduce soreness after heavy sessions.</div>
+  <button class="dl-btn-main" onclick="alert('Contact bendragstrem@gmail.com to receive your full Recovery Protocol document!')">&#8595; Download Full Recovery Doc</button>
+</div>
+</div>
+
+<div class="subpage-overlay" id="sub-tracker" onclick="closeSub(event,'sub-tracker')">
+<div class="subpage-panel">
+  <button class="subpage-close" onclick="document.getElementById('sub-tracker').classList.remove('open')">&#x2715;</button>
+  <span class="subpage-tag">Accountability</span>
+  <div class="subpage-title">Weekly Goal Tracker</div>
+  <p class="subpage-desc">Set your goals every Monday, check in every Friday. Submit to your QuadGorilla coach for accountability and feedback. Fill out once to sign up &mdash; then use weekly to track your progress.</p>
+  <div class="sp-section">Goal Matching &mdash; Which Program Fits You?</div>
+  <table class="sp-table"><thead><tr><th>Your Goal</th><th>Recommended Program</th></tr></thead><tbody>
+    <tr><td>Fat Loss</td><td>QG Fat Loss 8-Week</td></tr>
+    <tr><td>Muscle Gain</td><td>QG Powerbuilding 12-Week</td></tr>
+    <tr><td>Competition Prep</td><td>QG Comp Prep 16-Week</td></tr>
+    <tr><td>Military / First Responder</td><td>QG Military Readiness</td></tr>
+    <tr><td>Fire Academy</td><td>QG Fire Academy 4-Week</td></tr>
+    <tr><td>General Fitness</td><td>QG Starter 6-Week</td></tr>
+  </tbody></table>
+  <div class="sp-section">Weekly Tracker Structure</div>
+  <div class="sp-bullet">Monday: Set workout goal, nutrition goal, sleep/recovery goal, and one word intention.</div>
+  <div class="sp-bullet">Friday: Log workouts completed, diet adherence (1&ndash;10), energy level, wins and improvements.</div>
+  <div class="sp-bullet">Submit to your QuadGorilla coach each week for feedback.</div>
+  <button class="dl-btn-main" onclick="document.getElementById('sub-tracker').classList.remove('open');document.getElementById('signup').scrollIntoView({behavior:'smooth'})">&#8595; Sign Up &amp; Get Your Tracker</button>
+</div>
+</div>
+
+<!-- WORKOUT PREVIEW -->
+<div class="dark-bg">
+<div id="workouts" class="section fade-in">
+  <div class="sec-label">Workout Preview</div>
+  <div class="sec-title">Inside the Programming</div>
+  <p class="sec-sub">A look inside the QuadGorilla methodology &mdash; progressive overload, compound lifts, intelligent accessories.</p>
+  <div class="workout-tabs">
+    <button class="wtab active" onclick="showTab(this,'legs')">Legs</button>
+    <button class="wtab" onclick="showTab(this,'chest')">Chest &amp; Back</button>
+    <button class="wtab" onclick="showTab(this,'arms')">Arms &amp; Shoulders</button>
+    <button class="wtab" onclick="showTab(this,'cardio')">Cardio</button>
+    <button class="wtab" onclick="showTab(this,'recovery')">Recovery</button>
+  </div>
+  <div id="tab-legs" class="workout-content active"><table class="wtable"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>RDL</td><td>4</td><td>8&ndash;10</td><td>90s</td><td>Hinge at hips, feel hamstring stretch</td></tr>
+    <tr><td>Leg Press</td><td>4</td><td>10&ndash;12</td><td>90s</td><td></td></tr>
+    <tr><td>Leg Extensions</td><td>3&ndash;4</td><td>12</td><td>60s</td><td></td></tr>
+    <tr><td>Leg Curls</td><td>3&ndash;4</td><td>12</td><td>60s</td><td></td></tr>
+    <tr><td>Bulgarian Split Squat</td><td>3</td><td>8&ndash;10 ea</td><td>90s</td><td>Rear foot elevated</td></tr>
+    <tr><td>Standing Calf Raises</td><td>4</td><td>15&ndash;20</td><td>45s</td><td></td></tr>
+  </tbody></table></div>
+  <div id="tab-chest" class="workout-content"><table class="wtable"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>Bench Press</td><td>4&ndash;5</td><td>6&ndash;10</td><td>2&ndash;3 min</td><td>Max effort</td></tr>
+    <tr><td>Barbell / DB Rows</td><td>4</td><td>8&ndash;12</td><td>90s</td><td>Squeeze at top</td></tr>
+    <tr><td>Incline DB Press</td><td>3</td><td>8&ndash;12</td><td>90s</td><td></td></tr>
+    <tr><td>Lateral Pulldown</td><td>4</td><td>10&ndash;12</td><td>90s</td><td></td></tr>
+    <tr><td>Shrugs</td><td>3&ndash;4</td><td>10&ndash;20</td><td>60s</td><td>Hold peak contraction</td></tr>
+    <tr><td>Cable Pulls / Band Pull-Aparts</td><td>3&ndash;4</td><td>12</td><td>60s</td><td>Rear delt focus</td></tr>
+  </tbody></table></div>
+  <div id="tab-arms" class="workout-content"><table class="wtable"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>Military Press</td><td>4</td><td>8&ndash;12</td><td>90s</td><td>Primary shoulder mover</td></tr>
+    <tr><td>DB Lateral Raises</td><td>4</td><td>10&ndash;12</td><td>60s</td><td>Control the descent</td></tr>
+    <tr><td>Around the World</td><td>3</td><td>10</td><td>60s</td><td>Circular overhead motion</td></tr>
+    <tr><td>Dumbbell Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td><td>Full range of motion</td></tr>
+    <tr><td>Preacher Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td><td>Isolate the bicep peak</td></tr>
+    <tr><td>Hammer Curls</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td><td>Brachialis development</td></tr>
+    <tr><td>Skull Crushers</td><td>3&ndash;4</td><td>8&ndash;12</td><td>90s</td><td>Long head focus</td></tr>
+    <tr><td>Tricep Cable Pulldowns</td><td>3&ndash;4</td><td>8&ndash;12</td><td>60s</td><td></td></tr>
+  </tbody></table></div>
+  <div id="tab-cardio" class="workout-content"><table class="wtable"><thead><tr><th>Day</th><th>Activity</th><th>Duration</th><th>Intensity</th></tr></thead><tbody>
+    <tr><td>Day 1</td><td>Incline Treadmill Walk</td><td>30 min</td><td>Low &mdash; 3.5 mph / 8% incline</td></tr>
+    <tr><td>Day 2</td><td>Bike or Row</td><td>25 min</td><td>Moderate conversational pace</td></tr>
+    <tr><td>Day 3</td><td>REST or Walk</td><td>20 min</td><td>Easy recovery</td></tr>
+    <tr><td>Day 4</td><td>Interval Run</td><td>20 min</td><td>30s hard / 90s walk &times; 6</td></tr>
+    <tr><td>Day 5</td><td>Cross Trainer</td><td>30 min</td><td>Moderate low-impact</td></tr>
+  </tbody></table></div>
+  <div id="tab-recovery" class="workout-content"><table class="wtable"><thead><tr><th>Stretch</th><th>Duration</th><th>Target</th></tr></thead><tbody>
+    <tr><td>Leg Swings</td><td>10 ea</td><td>Hip flexors, glutes</td></tr>
+    <tr><td>World's Greatest Stretch</td><td>5 ea side</td><td>Full body</td></tr>
+    <tr><td>Standing Quad Stretch</td><td>30&ndash;45 sec ea</td><td>Quadriceps</td></tr>
+    <tr><td>Pigeon Pose</td><td>45 sec ea</td><td>Glutes, hip flexors</td></tr>
+    <tr><td>Supine Spinal Twist</td><td>45 sec ea</td><td>Lower back, IT band</td></tr>
+    <tr><td>Child's Pose</td><td>60 sec</td><td>Lats, lower back, hips</td></tr>
+  </tbody></table></div>
+</div>
+</div>
+
+<!-- NUTRITION SNAPSHOT -->
+<section id="nutrition">
+<div class="section fade-in">
+  <div class="sec-label">Nutrition</div>
+  <div class="sec-title">Fuel the Machine</div>
+  <p class="sec-sub">Whole foods, simple structure. No obsessive tracking &mdash; real food that builds real results.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:2.3rem">
+    <div class="prog-card" onclick="openSub('diet')"><h3 style="color:#ff6b35;margin-bottom:.6rem">Breakfast</h3><p>4 eggs + turkey sausage + whole grain toast<br><span style="font-size:.75rem;color:#444">~500 cal / 35g protein</span></p></div>
+    <div class="prog-card" onclick="openSub('diet')"><h3 style="color:#ff6b35;margin-bottom:.6rem">Lunch</h3><p>Grilled chicken + brown rice + broccoli<br><span style="font-size:.75rem;color:#444">~600 cal / 45g protein</span></p></div>
+    <div class="prog-card" onclick="openSub('diet')"><h3 style="color:#ff6b35;margin-bottom:.6rem">Dinner</h3><p>Salmon + sweet potato + asparagus<br><span style="font-size:.75rem;color:#444">~650 cal / 40g protein</span></p></div>
+    <div class="prog-card" onclick="openSub('diet')"><h3 style="color:#ff6b35;margin-bottom:.6rem">Snacks</h3><p>Protein shake + almonds, cottage cheese + banana<br><span style="font-size:.75rem;color:#444">~250 cal / 20g protein</span></p></div>
+  </div>
+  <div style="margin-top:1.4rem;padding:1.1rem 1.3rem;background:#111;border-left:3px solid #ff6b35">
+    <div style="font-size:.68rem;color:#ff6b35;font-weight:700;letter-spacing:1px;margin-bottom:.3rem">PROTEIN TARGET</div>
+    <div style="color:#666;font-size:.86rem;line-height:1.6">0.8&ndash;1g per pound of bodyweight. Time your carbs around training. Prep proteins and grains in bulk on Sundays &mdash; keeps the week clean and simple.</div>
+  </div>
+</div>
+</section>
+
+<!-- SIGN UP -->
+<div class="dark-bg">
+<section id="signup">
+<div class="section fade-in">
+  <div class="sec-label">Get Connected</div>
+  <div class="sec-title">Sign Up &amp; Get Your Program</div>
+  <p class="sec-sub">Tell us where you're at and we'll match you to the right QuadGorilla program. Includes your free weekly goal tracker.</p>
+  <div id="signup-form">
+    <p style="color:#555;font-size:.8rem;margin-top:1.5rem;margin-bottom:.5rem">What is your primary goal?</p>
+    <div class="goal-grid">
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#128293;</div><div class="gn">Fat Loss</div><div class="gd">QG 8-Week</div></div>
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#128170;</div><div class="gn">Muscle Gain</div><div class="gd">QG 12-Week</div></div>
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#127942;</div><div class="gn">Comp Prep</div><div class="gd">QG 16-Week</div></div>
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#127894;</div><div class="gn">Military / FR</div><div class="gd">QG Readiness</div></div>
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#128293;</div><div class="gn">Fire Academy</div><div class="gd">QG 4-Week</div></div>
+      <div class="goal-opt" onclick="selectGoal(this)"><div class="gi">&#127807;</div><div class="gn">General Fitness</div><div class="gd">QG Starter</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name" id="f-name"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" id="f-email"></div>
+      <div class="form-group"><label>Phone (optional)</label><input type="tel" placeholder="Your phone" id="f-phone"></div>
+      <div class="form-group"><label>Training Experience</label><select id="f-exp"><option value="">Select...</option><option>Beginner (0&ndash;1 yr)</option><option>Intermediate (1&ndash;3 yrs)</option><option>Advanced (3+ yrs)</option></select></div>
+      <div class="form-group"><label>Days Available Per Week</label><select id="f-days"><option value="">Select...</option><option>3 days</option><option>4 days</option><option>5 days</option><option>6 days</option></select></div>
+      <div class="form-group"><label>Any Injuries or Limitations</label><input type="text" placeholder="e.g. knee, shoulder, lower back..." id="f-injuries"></div>
+      <div class="form-group full"><label>Notes for Your Coach</label><textarea placeholder="Anything else Ben should know about your goals, schedule, or training history..." id="f-notes"></textarea></div>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Get My QuadGorilla Program &rarr;</button>
+  </div>
+  <div class="form-success" id="form-success">
+    <div style="font-size:1.4rem;margin-bottom:.4rem">&#9989;</div>
+    <div style="font-weight:700;font-size:.97rem;margin-bottom:.25rem">You're in! Ben will be in touch within 24 hours.</div>
+    <div style="font-size:.82rem;opacity:.75">Check your email &mdash; your program match and free weekly goal tracker are on the way.</div>
+  </div>
+
+  <!-- UPLOAD inside signup -->
+  <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #1a1a1a">
+    <div class="sec-label">Already Have a Plan?</div>
+    <p style="color:#666;font-size:.87rem;margin-bottom:.5rem">Upload your current program and Ben will review it with QuadGorilla recommendations.</p>
+    <div class="upload-zone" id="drop-zone">
+      <input type="file" id="file-input" accept=".docx,.doc,.pdf,.txt,.xlsx" onchange="handleFile(event)">
+      <div style="font-size:1.8rem;color:#2a2a2a;margin-bottom:.5rem">&#128196;</div>
+      <h3>Drop your document here or click to browse</h3>
+      <p>Accepts .docx, .pdf, .xlsx, .txt</p>
+      <div class="file-badges"><span class="fbadge">.docx</span><span class="fbadge">.pdf</span><span class="fbadge">.xlsx</span><span class="fbadge">.txt</span></div>
+    </div>
+    <div class="upload-ok" id="upload-ok"></div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="section fade-in">
+  <div class="about-inner">
+    <div>
+      <div class="sec-label">About Ben</div>
+      <div class="sec-title">The Coach Behind the Brand</div>
+      <p>Hi, I'm <strong>Ben Dragstrem</strong> &mdash; founder of QuadGorilla Fitness and a certified Paramedic with over 15 years of dedicated training experience.</p>
+      <p>My background in emergency medicine gives me a deeper understanding of how the human body responds to stress, load, and recovery than most coaches have access to. I've spent years applying that medical knowledge to research and study my own programming &mdash; reading the science, testing it, and refining what actually works.</p>
+      <p>My training philosophy is rooted in <strong>Westside conjugate principles</strong> &mdash; max effort, repetition effort, and dynamic effort work &mdash; adapted for real people with real lives and real goals. Whether you're stepping on a competition stage, passing a PT test, or just trying to build a stronger, healthier version of yourself, the approach is the same: <strong>smart, progressive, sustainable work.</strong></p>
+      <p>My goal has always been bigger than my own gains. I built QuadGorilla to help build a healthier America &mdash; one rep at a time.</p>
+      <div class="credential-list">
+        <div class="cred"><div class="cred-icon">&#129656;</div><div><div class="cred-text">Certified Paramedic (EMT-P)</div><div class="cred-sub">Emergency medicine background informs programming science</div></div></div>
+        <div class="cred"><div class="cred-icon">&#127947;</div><div><div class="cred-text">15+ Years Advanced Training</div><div class="cred-sub">Westside conjugate methodology &mdash; max, repetition &amp; dynamic effort</div></div></div>
+        <div class="cred"><div class="cred-icon">&#127942;</div><div><div class="cred-text">Natural Bodybuilder &mdash; Men's Physique</div><div class="cred-sub">Active competition prep athlete</div></div></div>
+        <div class="cred"><div class="cred-icon">&#127894;</div><div><div class="cred-text">Military &amp; First Responder Specialist</div><div class="cred-sub">Programming for National Guard, fire, and EMS personnel</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="split-card">
+        <div style="font-size:.68rem;color:#ff6b35;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.9rem">Current Training Split</div>
+        <div class="split-row"><span class="sr-day">Mon / Thu</span><span class="sr-focus">Legs</span></div>
+        <div class="split-row"><span class="sr-day">Tue / Fri</span><span class="sr-focus">Chest &amp; Back</span></div>
+        <div class="split-row hl"><span class="sr-day">Wed / Sat</span><span class="sr-focus">Arms &amp; Shoulders &#9733;</span></div>
+        <div class="split-row"><span class="sr-day">Sunday</span><span class="sr-focus">Rest / Recovery</span></div>
+        <div class="phase-box">
+          <div class="pl">Phase Focus</div>
+          <div class="pt">Arms &amp; Shoulders &mdash; priority for Phase 1 Men's Physique competition prep</div>
         </div>
-    </nav>
+      </div>
 
-    <section class="hero" id="home">
-        <div class="floating-elements">
-            <div class="floating-element"></div>
-            <div class="floating-element"></div>
-            <div class="floating-element"></div>
+      <!-- QG.com link card -->
+      <div class="qg-link-section">
+        <div class="qg-link-left">
+          <img src="assets/logo-nav.webp" alt="QuadGorilla" class="qg-link-logo" width="56" height="56">
+          <div class="qg-link-text">
+            <h3>Visit QuadGorilla.com</h3>
+            <p>Our main site &mdash; more programs, blog, and community.</p>
+          </div>
         </div>
-        <div class="hero-content">
-            <h1>Transform Your Life</h1>
-            <p>Fitness • Business • Lifestyle • Success</p>
-            <p>From workout plans to business strategies, QuadGorilla empowers you to dominate every aspect of your life.</p>
-            <div class="cta-buttons">
-                <a href="#products" class="btn btn-primary">Start Your Journey</a>
-                <a href="#training" class="btn btn-secondary">Personal Training</a>
-            </div>
-        </div>
-    </section>
+        <a href="https://quadgorilla.com/" target="_blank" class="btn btn-outline" style="white-space:nowrap">Visit Site &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
-    <section class="section" id="about">
-        <h2 class="fade-in-up">Why QuadGorilla?</h2>
-        <div class="features-grid">
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">💪</div>
-                <h3>Elite Fitness Training</h3>
-                <p>Science-backed workout programs designed to maximize your physical potential. From beginner to advanced, we've got your fitness journey covered.</p>
-            </div>
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">📚</div>
-                <h3>Published Expertise</h3>
-                <p>Our "Sustaining Fitness Guide" on Kindle provides proven strategies for long-term fitness success. Real knowledge, real results.</p>
-            </div>
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">🚀</div>
-                <h3>Business & Life Mastery</h3>
-                <p>Beyond fitness, we teach you to build wealth, develop winning mindsets, and create the lifestyle you deserve.</p>
-            </div>
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">🎯</div>
-                <h3>Personal Training</h3>
-                <p>One-on-one coaching tailored to your goals. Whether it's physical transformation or business growth, we guide you to victory.</p>
-            </div>
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">🥤</div>
-                <h3>Premium Supplements</h3>
-                <p>Fuel your transformation with our carefully selected supplement line. Quality ingredients for maximum performance.</p>
-            </div>
-            <div class="feature-card fade-in-up">
-                <div class="feature-icon">👕</div>
-                <h3>Lifestyle Apparel</h3>
-                <p>Coming soon! Represent the QuadGorilla mindset with our premium fitness and lifestyle clothing line.</p>
-            </div>
-        </div>
-    </section>
+<!-- CONTACT -->
+<div class="contact-strip">
+  <h2>Ready to Build a Stronger You?</h2>
+  <p>Get in touch and let's build a program around your exact goals.</p>
+  <div class="contact-btns">
+    <a href="mailto:bendragstrem@gmail.com" class="cbtn cbtn-white">bendragstrem@gmail.com</a>
+    <a href="tel:7044915510" class="cbtn cbtn-border">704-491-5510</a>
+  </div>
+</div>
 
-    <section class="products-showcase" id="products">
-        <div class="section">
-            <h2>Our Arsenal</h2>
-            <div class="product-grid">
-                <div class="product-card fade-in-up">
-                    <h3>📖 Sustaining Fitness Guide</h3>
-                    <p>Available on Kindle</p>
-                    <p>Your complete roadmap to lasting fitness success. Proven strategies, practical tips, and the mindset shifts that make the difference.</p>
-                    <a href="https://www.amazon.com/dp/B0FMTB4MXD" class="btn btn-primary" style="margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem 1rem;" target="_blank">Get on Kindle</a>
-                </div>
-                <div class="product-card fade-in-up">
-                    <h3>💊 Performance Supplements</h3>
-                    <p>Coming Soon</p>
-                    <p>Premium quality supplements designed to enhance your training, recovery, and overall performance.</p>
-                    <a href="#" class="btn btn-secondary" style="margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem 1rem;">Notify Me</a>
-                </div>
-                <div class="product-card fade-in-up">
-                    <h3>👕 QuadGorilla Apparel</h3>
-                    <p>Coming Soon</p>
-                    <p>Premium fitness and lifestyle clothing that represents the QuadGorilla mentality and aesthetic.</p>
-                    <a href="#" class="btn btn-secondary" style="margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem 1rem;">Pre-Order</a>
-                </div>
-                <div class="product-card fade-in-up">
-                    <h3>🎯 Personal Training</h3>
-                    <p>Available Now</p>
-                    <p>One-on-one coaching for fitness transformation and business development. Limited spots available.</p>
-                    <a href="#contact" class="btn btn-primary" style="margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem 1rem;">Apply Now</a>
-                </div>
-            </div>
-            <!-- GitHub Repo Stats -->
-            <div style="margin-top:3rem; text-align:center;">
-                <a href="https://github.com/bendragstrem-ux/quadgorilla-website" target="_blank">
-                    <img src="https://img.shields.io/github/stars/bendragstrem-ux/quadgorilla-website?style=social" alt="GitHub Repo stars">
-                </a>
-                <div id="github-stats" style="margin-top:1rem; color:#f7931e; font-weight:bold;"></div>
-            </div>
-        </div>
-    </section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo-wrap">
+      <img src="assets/logo-nav.webp" alt="QG" class="footer-logo-img" width="30" height="30">
+      <span class="footer-logo-text">QUADGORILLA</span>
+    </div>
+    <div class="footer-copy">&copy; 2026 QuadGorilla Fitness &middot; Building Stronger, Healthier Americans</div>
+    <div class="footer-contact"><a href="mailto:bendragstrem@gmail.com">bendragstrem@gmail.com</a> &middot; <a href="https://quadgorilla.com/" target="_blank">quadgorilla.com</a></div>
+  </div>
+</footer>
 
-    <section class="stats-section">
-        <h2>Join The Pack</h2>
-        <div class="stats-grid">
-            <div class="stat-item fade-in-up">
-                <h3>10K+</h3>
-                <p>Instagram Followers</p>
-            </div>
-            <div class="stat-item fade-in-up">
-                <h3>500+</h3>
-                <p>Transformations</p>
-            </div>
-            <div class="stat-item fade-in-up">
-                <h3>1</h3>
-                <p>Published Guide</p>
-            </div>
-            <div class="stat-item fade-in-up">
-                <h3>100%</h3>
-                <p>Commitment</p>
-            </div>
-        </div>
-    </section>
+<script>
+function openSub(id){document.getElementById('sub-'+id).classList.add('open');document.body.style.overflow='hidden'}
+function closeSub(e,id){if(e.target===document.getElementById(id)){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}}
+document.querySelectorAll('.subpage-close').forEach(btn=>{btn.addEventListener('click',()=>{btn.closest('.subpage-overlay').classList.remove('open');document.body.style.overflow=''})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.subpage-overlay.open').forEach(o=>{o.classList.remove('open');document.body.style.overflow=''})}});
 
-    <section class="section" id="training">
-        <h2 class="fade-in-up">Ready to Dominate?</h2>
-        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
-            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #ccc;" class="fade-in-up">
-                Whether you want to transform your physique, build a business empire, or master your mindset - QuadGorilla has the tools, knowledge, and community to make it happen.
-            </p>
-            <div class="cta-buttons fade-in-up">
-                <a href="#contact" class="btn btn-primary">Start Training Today</a>
-                <a href="https://instagram.com/quadgorilla" class="btn btn-secondary" target="_blank">Follow on Instagram</a>
-            </div>
-        </div>
-    </section>
+function showTab(btn,name){
+  document.querySelectorAll('.workout-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.wtab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+function selectGoal(el){document.querySelectorAll('.goal-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+function submitForm(){
+  const name=document.getElementById('f-name').value;
+  const email=document.getElementById('f-email').value;
+  if(!name||!email){alert('Please enter your name and email to continue.');return}
+  document.getElementById('signup-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+function handleFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const ok=document.getElementById('upload-ok');
+  ok.style.display='block';
+  ok.innerHTML='&#9989; <strong>'+file.name+'</strong> uploaded ('+(file.size/1024).toFixed(1)+' KB) &mdash; Ben will review and respond within 24 hrs.';
+}
+const dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)handleFile({target:{files:[f]}})});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+document.querySelectorAll('.nav-links a').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);document.getElementById(id)?.scrollIntoView({behavior:'smooth'})})});
+const navToggle=document.getElementById('nav-toggle');
+const mobileMenu=document.getElementById('mobile-menu');
+function closeMobile(){navToggle.classList.remove('open');mobileMenu.classList.remove('open');navToggle.setAttribute('aria-expanded','false')}
+navToggle.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  navToggle.classList.toggle('open',open);
+  navToggle.setAttribute('aria-expanded',open?'true':'false');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();closeMobile();
+  const id=a.getAttribute('href').slice(1);
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}));
 
-    <footer class="footer" id="contact">
-        <div class="social-links">
-            <a href="https://instagram.com/quadgorilla" title="Instagram" target="_blank">📱</a>
-            <a href="mailto:quadgorilla@gmail.com" title="Email">✉️</a>
-            <a href="https://www.amazon.com/dp/B0FMTB4MXD" title="Kindle" target="_blank">📚</a>
-            <a href="https://github.com/bendragstrem-ux/quadgorilla-website" title="GitHub" target="_blank">💻</a>
-        </div>
-        <p>&copy; 2025 QuadGorilla. Dominate Your Life.</p>
-        <p style="color: #666; margin-top: 1rem;">Fitness • Business • Success • Lifestyle</p>
-        <p style="margin-top:1rem;">
-            <a href="mailto:quadgorilla@gmail.com" style="color:#f7931e;text-decoration:none;">quadgorilla@gmail.com</a> |
-            <a href="https://www.instagram.com/quadgorilla/" style="color:#f7931e;text-decoration:none;" target="_blank">@quadgorilla</a> |
-            <a href="https://www.amazon.com/dp/B0FMTB4MXD" style="color:#f7931e;text-decoration:none;" target="_blank">Kindle Guide</a>
-        </p>
-    </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                if(this.getAttribute('href') !== "#"){
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                }
-            });
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(0,0,0,0.95)';
-            } else {
-                navbar.style.background = 'rgba(0,0,0,0.9)';
-            }
-        });
-
-        // Fade in animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in-up').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Add some interactive elements
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.style.transform = 'translateY(-5px) scale(1.02)';
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'translateY(0) scale(1)';
-            });
-        });
-
-        // Fetch GitHub repo stats dynamically
-        fetch('https://api.github.com/repos/bendragstrem-ux/quadgorilla-website')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('github-stats').innerHTML =
-                    `⭐ Stars: ${data.stargazers_count} &nbsp; 🍴 Forks: ${data.forks_count} &nbsp; 🐛 Issues: ${data.open_issues_count}`;
-            });
-    </script>
+</script>
 </body>
 </html>
